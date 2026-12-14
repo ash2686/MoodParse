@@ -1303,6 +1303,7 @@ function newEntryFn(){
   // submitBtn.textContent = "Analyze";
   renderEmotions(emotionsPool);
   delButton.style.display = "none";
+  document.querySelector(".word-count-block").style.display = "none";
 };
 
 
@@ -1441,6 +1442,9 @@ function validateEntry(value) {
 
 submitBtn.addEventListener("click", async (e) => {
   e.preventDefault();
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Submitted!"
   const first = emotionCloud.firstElementChild;
   emotionCloud.innerHTML = "";
   emotionCloud.appendChild(first);
@@ -1536,11 +1540,39 @@ const text = result.text;
   // console.log(user.id);
   // console.log(user.email);
 
-  const userData = await analyzeTextEmotion(text);
-  if(!userData || !Array.isArray(userData.emotions) || typeof userData.reflection !== "string") {
+//   const userData = await analyzeTextEmotion(text);
+//   if(!userData || !Array.isArray(userData.emotions) || typeof userData.reflection !== "string") {
+//   alert("We couldn't analyze this entry. Please try again.");
+//   return;
+// }
+
+
+// ********************************************* LOADINDING WINDOW ********************************************************
+
+const loadingOverlay = document.getElementById("loading-overlay");
+let userData = null;
+
+// submitBtn.disabled = true;
+loadingOverlay.hidden = false;
+
+try {
+  userData = await analyzeTextEmotion(text);
+} catch (error) {
+  console.error("Mood analysis failed:", error);
+} finally {
+  loadingOverlay.hidden = true;
+  submitBtn.disabled = false;
+}
+
+if (
+  !userData ||
+  !Array.isArray(userData.emotions) ||
+  typeof userData.reflection !== "string"
+) {
   alert("We couldn't analyze this entry. Please try again.");
   return;
 }
+// ********************************************* END LOADINDING WINDOW ********************************************************
   let reflection = userData.reflection || "";
 
   // console.log("FULL RESPONSE:");
