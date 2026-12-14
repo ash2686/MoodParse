@@ -1207,7 +1207,7 @@ display: none;
 .emotion-item{
     border: 1px solid var(--text);
     color: var(--text);
-    padding:  .2rem .1rem;
+    padding:  .2rem .2rem;
     /* display: flex; */
     justify-content: center;
     align-items: center;

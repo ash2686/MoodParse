@@ -1283,6 +1283,7 @@ newEntryButton.onclick = newEntryFn;
 
 function newEntryFn(){
   userInput.value = "";
+  userInput.disabled = false;
   userInput.focus();
   currentCloud.querySelectorAll(".current-emos").forEach((el) => el.remove());
   othersCloud.querySelectorAll(".others-emos").forEach((el) => el.remove());
@@ -1630,6 +1631,7 @@ if (
   renderEmotions(emotionsPool);
   addToSelect();
   responseAI(text, reflection);
+  userInput.disabled = true;
 });
 // *********************************** End of analyzyTextEmotion function ***********************************
 
