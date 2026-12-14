@@ -54,6 +54,15 @@ if (savedTheme === "dark") {
   themeIcon.src = "./assets/sun.png";
 }
 
+function submitButtonLogic(){  
+if(submitBtn.disabled === true){
+  submitBtn.textContent = "Analyze - (disabled)";
+}else{
+  submitBtn.textContent = "Analyze";
+}
+}
+
+
 let uniqueEmotionsCount;
 let cloudDivs;
 
@@ -99,6 +108,9 @@ inputBlock.appendChild(info);
 
 let approved = document.getElementById("approved");
 let declined = document.getElementById("declined");
+
+submitBtn.disabled = true;
+
 
 userName.addEventListener("input", (e) => {
   registerBtn.disabled = false;
@@ -1266,7 +1278,10 @@ async function entriesDB() {
 
 // *************************************** NEW ENTRY BUTTON *************************************
 
-newEntryButton.onclick = () => {
+newEntryButton.onclick = newEntryFn;
+
+
+function newEntryFn(){
   userInput.value = "";
   userInput.focus();
   currentCloud.querySelectorAll(".current-emos").forEach((el) => el.remove());
@@ -1275,15 +1290,17 @@ newEntryButton.onclick = () => {
   othersTimeStamp.style.display = "none"
 
   submitBtn.style.display = "block";
+  submitBtn.disabled = true;
+  submitButtonLogic();
+
   aiResponseButton.style.display = "none";
   aiWrapper.style.display = "none";
 
   pastEntries.value = "";
   clickedEmotionSelect.value = "";
   selectedEmotionBlock.style.display = "none";
-  submitBtn.disabled = false;
   submitBtn.style.backgroundColor = "#198754";
-  submitBtn.textContent = "Extract";
+  // submitBtn.textContent = "Analyze";
   renderEmotions(emotionsPool);
   delButton.style.display = "none";
 };
@@ -1308,7 +1325,8 @@ window.onload = async () => {
     console.log("User logged in");
     loginButton.style.display = "none";
     logoutButton.style.display = "block";
-    submitBtn.disabled = false;
+    submitBtn.disabled = true;
+    submitButtonLogic();
     userInput.disabled = false;
     freshStartButton.disabled = false;
     freshStartButton.style.backgroundColor = "#0d6efd";
@@ -1324,7 +1342,9 @@ window.onload = async () => {
     freshStartButton.style.backgroundColor = "#6c757d";
     delAccount.disabled = true;
     delAccount.style.backgroundColor = "#6c757d";
-    userInput.placeholder = `Welcome! Please create an account and/or login to start. Enter your daily moods or how you'are feeling, this App will extract accurate emotions and log them for you to assess daily and over time.  `;
+    userInput.placeholder = `Welcome to your 'INSIGHTFUL' PERSONAL JOURNAL!
+    
+    Write a short entry about your day, an experience, or what’s on your mind. MoodParse identifies emotions in your writing, offers a supportive AI reflection, and helps you track patterns in how you feel over time.`;
   }
 
   const user = session?.user;
@@ -1366,65 +1386,145 @@ window.onload = async () => {
   addToSelect();
 };
 
+// **************************************** MAIN TEXT ENTRY LOGIC *****************************************
+
+let textEntry = "";
+let wc = document.getElementById("wc");
+
+userInput.addEventListener("input",(e)=>{
+   textEntry = e.target.value.trim();
+  let countWords = textEntry.split(" ");
+
+  if(countWords.length > 0){
+      document.querySelector(".word-count-block").style.display = "flex";
+  }else{
+      document.querySelector(".word-count-block").style.display = "none";
+
+  }
+  wc.textContent = countWords.length;
+
+  if(countWords.length >= 20){
+    document.querySelector(".word-count-block").style.backgroundColor = "green";
+    submitBtn.disabled = false;
+  submitButtonLogic();
+  }else{
+    document.querySelector(".word-count-block").style.backgroundColor = "red";
+       submitBtn.disabled = true;
+  submitButtonLogic()
+  }
+   
+})
+
+function validateEntry(value) {
+  const text = value.trim().replace(/\s+/g, " ");
+  const wordCount = text ? text.split(" ").length : 0;
+
+  if (wordCount < 20) {
+    return {
+      valid: false,
+      message: "Add a little more detail—at least 10 words helps MoodParse find useful patterns.",
+    };
+  }
+
+  if (text.length > 5000) {
+    return {
+      valid: false,
+      message: "This entry is too long. Please keep it under 5,000 characters.",
+    };
+  }
+  
+  return { valid: true, text };
+}
+
 // **************************************** MAIN SUBMIT HANDLER *********************************************
+
+
 submitBtn.addEventListener("click", async (e) => {
   e.preventDefault();
-
   const first = emotionCloud.firstElementChild;
-
   emotionCloud.innerHTML = "";
   emotionCloud.appendChild(first);
 
-  let text = document.querySelector("#entry").value;
-  text = text.trim();
+  const result = validateEntry(textEntry);
 
-  let wordCount = text.trim().split(" ");
-  if (wordCount.length < 10) {
-    alert("Entry too short, write a bit more!");
-    return;
-  }
-  if (!text) {
-    alert("Nothing to submit!");
-    return;
-  }
+if (!result.valid) {
+  alert(result.message);
+  userInput.focus();
+  return;
+}
+
+const text = result.text;
+
+
+
 
   // ***************************************** NEW CODE ******************************************
 
-  async function analyzeTextEmotion(userText) {
-    const newVersion = true;
+  // async function analyzeTextEmotion(userText) {
+  //   const newVersion = true;
 
-    const endPoint =
-      "https://dnqlpmmrrixhxvngmwsp.supabase.co/functions/v1/groq-chat";
-    const anonKey =
-      "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRucWxwbW1ycml4aHh2bmdtd3NwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODAyOTQ1ODIsImV4cCI6MjA5NTg3MDU4Mn0.yLXjxN-cMUnipkM_FbZrb3E63jirDA5eKDBJq_DK29I";
-    try {
-      const response = await fetch(endPoint, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          apikey: anonKey,
-          Authorization: `Bearer ${anonKey}`,
-        },
-        body: JSON.stringify({ text: userText, newVersion }),
-      });
+  //   const endPoint =
+  //     "https://dnqlpmmrrixhxvngmwsp.supabase.co/functions/v1/groq-chat";
+  //   const anonKey =
+  //     "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRucWxwbW1ycml4aHh2bmdtd3NwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODAyOTQ1ODIsImV4cCI6MjA5NTg3MDU4Mn0.yLXjxN-cMUnipkM_FbZrb3E63jirDA5eKDBJq_DK29I";
+  //   try {
+  //     const response = await fetch(endPoint, {
+  //       method: "POST",
+  //       headers: {
+  //         "Content-Type": "application/json",
+  //         apikey: anonKey,
+  //         Authorization: `Bearer ${anonKey}`,
+  //       },
+  //       body: JSON.stringify({ text: userText, newVersion }),
+  //     });
 
-      const data = await response.json();
+  //     const data = await response.json();
 
-      // console.log("New Data is - ", data);
+  //     // console.log("New Data is - ", data);
 
-      if (!response.ok) {
-        console.error("Server error:", data);
-        return ["api_error"];
-      }
+  //     if (!response.ok) {
+  //       console.error("Server error:", data);
+  //       return ["api_error"];
+  //     }
 
-      document.querySelector("#entry").value = "";
+  //     document.querySelector("#entry").value = "";
 
-      return data || ["system_error"];
-    } catch (error) {
-      console.error("Error analyzing text:", error);
-      return ["system_error"];
-    }
-  }
+  //     return data || ["system_error"];
+  //   } catch (error) {
+  //     console.error("Error analyzing text:", error);
+  //     return ["system_error"];
+  //   }
+  // }
+
+   async function analyzeTextEmotion(userText){
+    const { data, error } = await supabaseClient.functions.invoke("groq-chat", {
+    body: { text: userText, newVersion: true },
+   });
+
+      // if (error) {
+      //   console.error("Mood analysis failed:", error);
+      //   return null;
+      // }
+
+                if (error) {
+            let details;
+
+            try {
+              details = await error.context?.json();
+            } catch {
+              details = error.message;
+            }
+
+            console.error("Mood analysis failed:", {
+              status: error.context?.status,
+              details,
+            });
+
+            return null;
+          }
+
+      return data;
+   }
 
   // ******************************* END OF EDGE FUNCTION *********************************************
 
@@ -1437,6 +1537,10 @@ submitBtn.addEventListener("click", async (e) => {
   // console.log(user.email);
 
   const userData = await analyzeTextEmotion(text);
+  if(!userData || !Array.isArray(userData.emotions) || typeof userData.reflection !== "string") {
+  alert("We couldn't analyze this entry. Please try again.");
+  return;
+}
   let reflection = userData.reflection || "";
 
   // console.log("FULL RESPONSE:");
@@ -1611,17 +1715,16 @@ function renderEmotions(x) {
   );
 
   for (const [emotion, count] of strengthEmotions) {
-    let newDiv = document.createElement("Div");
+    let newDiv = document.createElement("div");
     newDiv.classList.add("emotion-item");
 
     newDiv.style.backgroundColor = mutedColors[genRand()];
-    newDiv.style.color = "white";
+    // newDiv.style.color = "white";
 
     currentEmotions.forEach((emo) => {
       if (emo === emotion) {
-        newDiv.style.color = "red";
         newDiv.style.fontWeight = "bolder";
-        newDiv.style.backgroundColor = "transparent";
+        newDiv.style.backgroundColor = "red";
       }
     });
 
@@ -1827,11 +1930,10 @@ async function delPastEntry(id) {
   submitBtn.style.display = "block";
   aiResponseButton.style.display = "none";
   aiWrapper.style.display = "none";
-  submitBtn.disabled = false;
+  submitBtn.disabled = true;
+  submitButtonLogic();
   submitBtn.style.backgroundColor = "#198754";
-  submitBtn.textContent = "Extract";
-
-  location.reload();
+  // submitBtn.textContent = "Extract";
   
 }
 }
@@ -1852,7 +1954,7 @@ function activateCloud(x) {
       let emotionSpan = div.querySelector(".emo-text");
       let clickedEmotion = emotionSpan.textContent;
 
-      console.log("This is in activate cloud - ", entries);
+      // console.log("This is in activate cloud - ", entries);
 
       entries.forEach((entry, index) => {
         if (entry["emotions"].includes(clickedEmotion)) {
