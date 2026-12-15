@@ -51,6 +51,43 @@
     font-family: "Saira", sans-serif;
 }
 
+.main-container .privacy-notice{
+    /* display: none; */
+
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80%;
+    height: 80%;
+    z-index: 10000;
+    background-color: var(--bg);
+    border: 1px solid black;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
+    padding: 0 5rem;
+    font-size: 1.2rem;
+    border-radius: 10px;
+    display: none;
+}
+
+#close-privacy-notes{
+    position: absolute;
+    top: 5%;
+    right: 3%;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.privacy-eyebrow{
+    text-decoration: underline;
+    font-size: 2rem;
+    font-weight: bolder;
+    color: red;
+}
+
 .main-container .ai-background{
     position: fixed;
     inset: 0;
@@ -117,7 +154,7 @@
     top: 1%;
     right: 4%;
     width: 7rem;
-    height: 2.5rem;
+    height: 3rem;
     background-color: var(--fs-green);
     font-weight: bolder;
     border-radius: 5px;
@@ -130,7 +167,7 @@
     top: 1%;
     right: 4%;
     width: 7rem;
-    height: 2.5rem;
+    height: 3rem;
     background-color: var(--fs-red);
     font-weight: bolder;
     border-radius: 5px;
@@ -144,7 +181,7 @@
     top: 1%;
     right: 11%;
     width: 7rem;
-    height: 2.5rem;
+    height: 3rem;
     border-radius: 5px;
     display: flex;
     flex-direction: column;
@@ -641,33 +678,35 @@
 .main-container .settings-block{
     position: absolute;
     right: 1%;
-    top: 1.5%;
+    top: 1%;
     /* background-color:red; */
-    width: 2rem;
-    height: 2rem;
+    width: 3rem;
+    height: 3rem;
     display: flex;
     justify-content: center;
     align-items: center;
     z-index: 10;
     background-color: var(--bg);
+    /* background-color: red; */
 }
 
 #gear{
     font-size: 2rem;  
     cursor: pointer;
-    transition: all 1s;
+    transition: all 1s ease;
 }
 
 #gear:active{
-    transform: scale(.5);
-    /* transform: rotate(45deg); */
+    /* transform: scale(.5) rotate(360deg); */
+    transform: rotate(360deg);
+    
 }
 
 .settings-block .settings{
 position: absolute;
 top: 120%;
 right: 0;
-width: 8rem;
+width: 12rem;
 height: auto;
 /* background-color: red; */
 border: 1px solid var(--text);
@@ -750,17 +789,22 @@ border-radius: 5px;
     color: var(--text);
 }
 
-.settings-block .settings .reset-button-block, .settings-block .settings .delete-account,.contact-me-block{
+/* .settings-block .settings .reset-button-block, .settings-block .settings .delete-account,.contact-me-block,.privacy-settings-block{
     width: 100%;
     height: 3rem;
     border-radius: 5px;
-    /* background-color: red; */
+} */
+
+.settings .settings-item{
+ width: 100%;
+    height: 3rem;
+    border-radius: 5px;
+
 }
 
 
 
-
-#reset, #delete-account,#contact-me{
+#reset, #delete-account,#contact-me,#privacy-settings{
     width: 100%;;
     height: 100%;
     box-shadow: none;

@@ -15,6 +15,82 @@
 
 <div class="main-container">
 
+    <!-- ***************************************************** PRIVACY NOTES ***************************************************** -->
+    <section class="privacy-notice" aria-labelledby="privacy-title">
+        <i id="close-privacy-notes" class="fa-solid fa-square-xmark"></i>
+  <p class="privacy-eyebrow">Before you begin</p>
+  <h2 id="privacy-title">Your entries are personal. Here’s how MoodParse uses them.</h2>
+
+  <p>
+    MoodParse saves journal entries to your account and uses an AI service to
+    suggest emotions and generate reflections.
+  </p>
+
+  <ul>
+    <li>
+      <strong>Account:</strong> Your name, email, and sign-in details are handled
+      by <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">Supabase</a>.
+    </li>
+    <li>
+      <strong>Journal:</strong> Your entry text, timestamps, suggested emotions,
+      and AI reflection are stored in MoodParse’s Supabase database.
+    </li>
+    <li>
+      <strong>AI processing:</strong> MoodParse sends your entry text to
+      <a href="https://groq.com/privacy-policy" target="_blank" rel="noopener noreferrer">Groq</a>
+      through its AI function to generate the suggestions and reflection.
+      Groq describes its
+      <a href="https://console.groq.com/docs/your-data" target="_blank" rel="noopener noreferrer">data handling and retention</a>
+      practices.
+    </li>
+    <li>
+      <strong>Contact form:</strong> If you contact us, your name, email, and
+      message are sent through
+      <a href="https://web3forms.com/privacy" target="_blank" rel="noopener noreferrer">Web3Forms</a>
+      so they can be forwarded to the app owner.
+    </li>
+    <li>
+      <strong>Website features:</strong> Your theme preference is stored in your
+      browser. MoodParse also loads fonts and icons from Google Fonts,
+      Font Awesome, and jsDelivr; those services receive requests from your
+      browser when the page loads.
+    </li>
+  </ul>
+
+  <h3>AI reflections have limits</h3>
+  <p>
+    Emotion suggestions and reflections can be inaccurate or miss context.
+    They are for personal reflection—not diagnosis, treatment, or urgent support.
+  </p>
+
+  <details>
+    <summary>Storage, deletion, and security</summary>
+    <p>
+      Entries stay in your account until you delete them. You can delete an
+      individual entry from Past Entries or clear journal entries with Fresh
+      Start. Account deletion is available in Settings.
+    </p>
+    <!-- TODO: Verify account deletion removes the account and associated records.
+         State how long database backups may retain deleted data. -->
+    <!-- TODO: Verify Supabase row-level security isolates each user's records
+         before making claims about who can access entries. -->
+    <p>
+      <!-- TODO: Add your verified retention and access-control details here. -->
+    </p>
+  </details>
+
+  <p>
+    Questions about your data?
+    <a href="mailto:dev.ash2611@gmail.com">Contact the MoodParse owner</a>.
+  </p>
+
+  <p class="privacy-updated">Last updated: 15th December 2026</p>
+</section>
+
+
+
+    <!-- *****************************************************END OF PRIVACY NOTES ***************************************************** -->
+
 <!-- ************************************ AI response Window *************************************************************** -->
 
 <div class="ai-background">
@@ -70,19 +146,22 @@
         <div class="settings-block">
             <i id="gear" class="bi bi-gear-fill"></i>
             <div class="settings">
-                    <div class="theme-button-block">
+                    <div class="theme-button-block settings-item">
                         <div class="slider-cover"><img id="theme-icon" src="./assets/sun.png" alt="bright"></div>
                         <div class="theme-icon">Light Theme</div>
                         <div class="theme-icon">Dark Theme</div>                        
                     </div>
-                    <div class="reset-button-block">
+                    <div class="reset-button-block settings-item">
                         <button id="reset" onclick="resetApp()" type="button">Fresh Start</button>
                     </div>
-                    <div class="delete-account">
+                    <div class="delete-account settings-item">
                         <button id="delete-account" type="button">Delete Account</button>
                     </div>
-                    <div class="contact-me-block">
+                    <div class="contact-me-block settings-item">
                         <button type="button" id="contact-me">Get in touch</button>
+                    </div>
+                    <div class="privacy-settings-block settings-item">
+                        <button type="button" id="privacy-settings">Privacy <br>Notes</button>
                     </div>
             </div>
         </div>
@@ -162,7 +241,8 @@
 
                  <div class="form-block">
                         <div class="form-register-question">
-                            <p>Already Registered!</p> 
+                            <p>Already Registered?!</p> 
+                            <a id ="rego-privacy" style="cursor: pointer;">Privacy Notes</a>
                             <a id="register-question" href="#">LOGIN HERE</a>
                         </div>
                  </div>

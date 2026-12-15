@@ -2098,3 +2098,24 @@ function uniqueEmoCount() {
 
   return { UQ, EC };
 }
+
+
+// ****************************************** PRIVACY NOTES LOGIC ****************************************** 
+let privacyButton = document.getElementById("close-privacy-notes");
+let privacyBlock = document.getElementsByClassName("privacy-notice")[0];
+let regoPrivacy = document.getElementById("rego-privacy");
+let privacySettings = document.getElementById("privacy-settings");
+
+regoPrivacy.onclick = ()=>{
+  privacyBlock.style.display =  "flex";
+}
+
+privacyButton.onclick = ()=>{
+  privacyBlock.style.display = "none";
+}
+
+privacySettings.onclick = ()=>{
+   privacyBlock.style.display = "flex";
+}
+
+// ****************************************** END of PRIVACY NOTES LOGIC ****************************************** 
